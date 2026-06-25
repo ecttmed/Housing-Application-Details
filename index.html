@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Application Form</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: radial-gradient(circle at top, #e9eef7, #dfe8ff, #f7f9fc);
+padding:20px;
+}
+
+.header{
+max-width:850px;
+margin:auto;
+margin-bottom:15px;
+padding:20px;
+text-align:center;
+color:white;
+border-radius:14px;
+background: linear-gradient(135deg, #2f80ed, #1c5ed6);
+}
+
+.container{
+max-width:850px;
+margin:auto;
+background:#fff;
+padding:25px;
+border-radius:16px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.progress{
+height:8px;
+background:#e6e9ef;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:20px;
+}
+.progress-bar{
+height:100%;
+width:25%;
+background:#2f80ed;
+transition:0.3s;
+}
+
+.step{ display:none; }
+.step.active{ display:block; }
+
+h3{
+margin-top:10px;
+color:#2b3a55;
+}
+
+label{
+display:block;
+margin-top:12px;
+font-size:14px;
+font-weight:600;
+color:#3b4a66;
+}
+
+input, select, textarea{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #d6dbe6;
+margin-top:5px;
+}
+
+input:focus, select:focus, textarea:focus{
+border-color:#2f80ed;
+outline:none;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+}
+
+.next{ background:#2f80ed; color:#fff; }
+.back{ background:#ddd; }
+.submit{ background:#1c5ed6; color:#fff; width:100%; }
+
+.notice{
+background:#fff3cd;
+padding:12px;
+border-left:5px solid #f5b301;
+margin-top:15px;
+border-radius:10px;
+}
+
+.warning{
+background:#ffe5e5;
+padding:15px;
+border-left:5px solid #ff4d4d;
+border-radius:10px;
+margin-top:15px;
+color:#7a1f1f;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>Mike Properties Rentals</h2>
+<p>Step-by-Step Rental Application</p>
+</div>
+
+<div class="container">
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<form action="https://formsubmit.co/mikepropertiesrentals@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Rental Application">
+<input type="hidden" name="_captcha" value="false">
+
+<!-- STEP 1 -->
+<div class="step active">
+<h3>Property Details</h3>
+
+<label>Property City</label>
+<input type="text" name="Property City" required>
+
+<label>Viewing Date</label>
+<input type="date" name="Viewing Date" required>
+
+<label>Viewing Time</label>
+<input type="time" name="Viewing Time" required>
+
+<label>Move-In Date</label>
+<input type="date" name="Move In Date" required>
+
+<div class="buttons">
+<button type="button" class="next" onclick="if(validateStep(0)) nextStep()">Next</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+<h3>Applicant Information</h3>
+
+<label>First Name</label>
+<input type="text" name="First Name" required>
+
+<label>Last Name</label>
+<input type="text" name="Last Name" required>
+
+<label>Email</label>
+<input type="email" name="Email" required>
+
+<label>Phone Number</label>
+<input type="tel" name="Phone Number" required>
+
+<label>Date of Birth</label>
+<input type="date" name="Date of Birth" required>
+
+<label>State of Origin</label>
+<input type="text" name="State of Origin" required>
+
+<div class="buttons">
+<button type="button" class="back" onclick="prevStep()">Back</button>
+<button type="button" class="next" onclick="if(validateStep(1)) nextStep()">Next</button>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+<h3>Lifestyle Information</h3>
+
+<label>Smoking Status</label>
+<select name="Smoking Status" required>
+<option value="">Select</option>
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<label>Do You Have Pets?</label>
+<select name="Pet Owner" required>
+<option value="">Select</option>
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<label>Pet Details</label>
+<input type="text" name="Pet Details" required>
+
+<div class="buttons">
+<button type="button" class="back" onclick="prevStep()">Back</button>
+<button type="button" class="next" onclick="if(validateStep(2)) nextStep()">Next</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step">
+<h3>Rental & Payment</h3>
+
+<label>Current Landlord Name</label>
+<input type="text" name="Landlord Name" required>
+
+<label>Current Monthly Rent</label>
+<input type="text" name="Current Rent" required>
+
+<label>Reason For Moving</label>
+<textarea name="Reason For Moving" required></textarea>
+
+<div class="warning">
+<strong>Important:</strong> If you are NOT ready to pay the application fee, do NOT submit this form.
+</div>
+
+<label>Payment Method</label>
+<select name="Payment Method" required>
+<option value="">Select</option>
+<option>Chime</option>
+<option>Apple Pay</option>
+<option>PayPal</option>
+<option>Venmo</option>
+<option>Cash App</option>
+</select>
+
+<div class="notice">
+<strong>Notice:</strong> The $75 application fee is fully refundable if your application is not processed or approved.
+</div>
+
+<label>
+<input type="checkbox" required>
+I agree to the terms and conditions.
+</label>
+
+<label>Full Legal Name</label>
+<input type="text" name="Legal Name" required>
+
+<div class="buttons">
+<button type="button" class="back" onclick="prevStep()">Back</button>
+<button type="submit" class="submit">Submit Application</button>
+</div>
+</div>
+
+</form>
+
+</div>
+
+<script>
+let current = 0;
+const steps = document.querySelectorAll(".step");
+const bar = document.getElementById("bar");
+
+function showStep(index){
+steps.forEach((s,i)=>{
+s.classList.toggle("active", i === index);
+});
+bar.style.width = ((index+1)/steps.length)*100 + "%";
+}
+
+function nextStep(){
+current++;
+if(current >= steps.length) current = steps.length - 1;
+showStep(current);
+}
+
+function prevStep(){
+current--;
+if(current < 0) current = 0;
+showStep(current);
+}
+
+/* STEP VALIDATION */
+function validateStep(stepIndex){
+const step = document.querySelectorAll(".step")[stepIndex];
+const fields = step.querySelectorAll("input[required], select[required], textarea[required]");
+
+for(let field of fields){
+if(!field.value){
+alert("Please fill all required fields before continuing.");
+field.focus();
+return false;
+}
+}
+return true;
+}
+</script>
+
+</body>
+</html>
